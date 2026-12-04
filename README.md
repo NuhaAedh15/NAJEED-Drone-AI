@@ -51,4 +51,214 @@ Dashboard technologies include:
 
 As a member of the NAJEED development team, my primary responsibilities included:
 
-- Designing and developing the monitoring dashboard
+- Designing and developing the monitoring dashboard.
+- Organizing the presentation of casualty assessment information.
+- Designing the user interface for emergency monitoring.
+- Contributing to project documentation and reporting.
+- Collaborating with team members responsible for AI models and drone integration.
+
+## 📂 Project Structure
+
+```
+NAJEED-Drone-AI/
+│
+├── NAJEED-Dashboard/
+├── pose_consciousness.py
+├── wound_detection.py
+├── drone_health.py
+├── yolo11n-pose.pt
+├── best.pt
+├── style.css
+└── README.md
+```
+
+| File | Description |
+|---|---|
+| `pose_consciousness.py` | Main drone control, pose estimation, tracking and movement analysis |
+| `wound_detection.py` | Wound segmentation and body part localization |
+| `drone_health.py` | Drone battery, temperature and connection monitoring |
+| `yolo11n-pose.pt` | Pretrained human pose estimation model |
+| `best.pt` | Fine-tuned wound segmentation model |
+| `NAJEED-Dashboard/` | Web-based monitoring dashboard |
+
+## 🧠 Artificial Intelligence Models
+
+| Model | Purpose |
+|---|---|
+| YOLO11 Nano Pose | Person detection and extraction of 17 body keypoints |
+| Fine-tuned YOLO segmentation model | Visible wound detection and segmentation |
+
+The wound segmentation model is stored as `best.pt` and was fine-tuned from `yolo26n-seg.pt`.
+
+## 🔍 Movement and Responsiveness Analysis
+
+The system monitors body movement using human pose keypoints over an approximately five-second observation period.
+
+The current implementation uses two classification labels:
+
+- `CONSCIOUS`: confirmed body movement is detected.
+- `UNCONSCIOUS`: no confirmed body movement is detected for five continuous seconds.
+
+Movement smoothing and confirmation across multiple frames help reduce unstable detections. Facial keypoints are excluded from the primary movement calculation.
+
+These classifications are experimental movement-based indicators. Absence of movement does not medically establish unconsciousness.
+
+## 🩹 Wound Detection
+
+The wound segmentation pipeline performs the following operations:
+
+1. Detect visible wounds using `best.pt`.
+2. Extract wound segmentation masks.
+3. Associate detected wounds with the corresponding person.
+4. Calculate wound positions.
+5. Compare wound locations with human pose keypoints.
+6. Estimate the affected body area.
+
+Supported body areas:
+
+- Head
+- Torso
+- Left arm
+- Right arm
+- Left leg
+- Right leg
+
+## ⚙️ System Architecture
+
+```
+              Drone Camera
+                   │
+                   ▼
+           Person Detection
+                   │
+                   ▼
+           Human Pose Estimation
+                   │
+        ┌──────────┴──────────┐
+        ▼                     ▼
+ Movement Analysis      Wound Detection
+        │                     │
+        ▼                     ▼
+ 5-Second Monitoring    Wound Segmentation
+        │                     │
+        ▼                     ▼
+ Responsiveness         Person Association
+ Estimation                   │
+                              ▼
+                    Body Part Localization
+        │                     │
+        └──────────┬──────────┘
+                   ▼
+             Visual AI Output
+                   │
+                   ▼
+             Video Recording
+```
+
+## 🛠️ Technologies
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, JavaScript |
+| Artificial Intelligence | Ultralytics YOLO |
+| Computer Vision | OpenCV |
+| Pose Estimation | YOLO11 Pose |
+| Image Segmentation | YOLO Segmentation |
+| Numerical Processing | NumPy |
+| Drone Communication | DJITelloPy |
+| Hardware | RoboMaster TT / DJI Tello |
+| Dashboard | HTML, CSS, JavaScript |
+
+## 🚀 Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/NuhaAedh15/NAJEED-Drone-AI.git
+cd NAJEED-Drone-AI
+```
+
+Install the required libraries:
+
+```bash
+pip install ultralytics djitellopy opencv-python numpy
+```
+
+Ensure the Python scripts and model weights are located in the project directory.
+
+## ▶️ Running the Drone System
+
+1. Power on the RoboMaster TT / DJI Tello drone.
+2. Connect the computer to the drone's Wi-Fi network.
+3. Open the project directory.
+4. Run the main Python script.
+
+```bash
+python pose_consciousness.py
+```
+
+The main script loads the pose estimation model and integrates the wound detection functions.
+
+Operate the drone in a controlled environment with appropriate safety precautions.
+
+## 🎮 Drone Controls
+
+| Key | Action |
+|---|---|
+| Space | Takeoff |
+| L | Land |
+| R | Rotate 360 degrees |
+| W | Move forward |
+| S | Move backward |
+| A | Move left |
+| D | Move right |
+| I | Move up |
+| K | Move down |
+| E | Rotate right |
+| Q | Rotate left |
+| ESC | Exit and stop the system |
+
+## 🎥 Video Output
+
+The processed drone stream is recorded as:
+
+```
+drone_medical_rescue.mp4
+```
+
+The recorded output may include detected individuals, pose skeletons, tracking IDs, movement classifications, wound segmentation and affected body areas.
+
+## ⚠️ Project Limitations
+
+- Movement-based classification cannot establish a person's actual medical consciousness status.
+- Wound detection performance may be affected by lighting, distance, camera resolution and occlusion.
+- The system requires a connected computer for AI inference.
+- The prototype has not been established as a clinically validated emergency assessment system.
+
+## 🔮 Future Improvements
+
+- Improve wound segmentation accuracy.
+- Evaluate performance under different environmental conditions.
+- Enhance casualty tracking and localization.
+- Improve drone autonomy.
+- Expand real-time integration between AI outputs and the monitoring dashboard.
+- Explore GPS-based emergency location reporting.
+- Conduct structured performance evaluation.
+
+## 🤝 Team and Attribution
+
+NAJEED is a collaborative team project developed during a drone technology bootcamp.
+
+This repository is a fork of the original project:
+
+[Original NAJEED Repository](https://github.com/Maryam-alessi/NAJEED-Drone-AI)
+
+Credit belongs to all contributing team members.
+
+## 📄 Disclaimer
+
+NAJEED is an educational and experimental prototype intended to explore AI-assisted search and rescue technologies. It is not a certified medical device and must not replace professional emergency assessment or medical decision-making.
+
+---
+
+**NAJEED — Exploring the intersection of artificial intelligence, drone technology, and emergency response.**
