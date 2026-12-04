@@ -12,6 +12,13 @@ Using the RoboMaster TT / DJI Tello drone, the system analyzes live camera foota
 
 The project combines AI models, drone control, and a monitoring dashboard to support preliminary casualty assessment.
 
+## 🎥 Project Demonstration
+
+Watch NAJEED in action, demonstrating real-time drone
+camera streaming, human pose estimation, wound
+detection, and casualty monitoring.
+
+
 ## 🎯 Project Objectives
 
 - Support search and rescue operations using drone technology.
