@@ -12,6 +12,15 @@ Using the RoboMaster TT / DJI Tello drone, the system analyzes live camera foota
 
 The project combines AI models, drone control, and a monitoring dashboard to support preliminary casualty assessment.
 
+## 🚁 Live Interactive Dashboard
+
+[**Launch NAJEED Dashboard**](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/dashboard.html)
+
+Explore the interactive emergency response dashboard featuring prerecorded AI detection footage, simulated patient assessments, GPS information, and mission controls.
+
+**No installation required.**
+
+---
 ## 🎥 Project Demonstration
 
 Watch NAJEED in action, demonstrating real-time drone
