@@ -1,10 +1,10 @@
-# 🚁 NAJEED | AI-Powered Emergency Response Drone
+# NAJEED | AI-Powered Emergency Response Drone
 
 An AI-assisted search and rescue drone prototype combining computer vision, human pose estimation, wound segmentation, real-time video analysis, and casualty monitoring.
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 NAJEED was developed to explore how artificial intelligence and unmanned aerial vehicles (UAVs) can support emergency response and search and rescue operations.
 
@@ -12,7 +12,7 @@ Using the RoboMaster TT / DJI Tello drone, the system analyzes live camera foota
 
 The project combines AI models, drone control, and a monitoring dashboard to support preliminary casualty assessment.
 
-## 🚁 Live Interactive Dashboard
+## Live Interactive Dashboard
 
 [**Launch NAJEED Dashboard**](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/dashboard.html)
 
@@ -21,14 +21,14 @@ Explore the interactive emergency response dashboard featuring prerecorded AI de
 **No installation required.**
 
 ---
-## 🎥 Project Demonstration
+## Project Demonstration
 
 Watch NAJEED in action, demonstrating real-time drone
 camera streaming, human pose estimation, wound
 detection, and casualty monitoring.
 
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Support search and rescue operations using drone technology.
 - Identify individuals through real-time computer vision.
@@ -37,7 +37,7 @@ detection, and casualty monitoring.
 - Identify potentially injured body areas.
 - Explore a centralized interface for casualty monitoring.
 
-## ✨ Key Features
+## Key Features
 
 - Real-time drone camera streaming
 - Human detection and multi-person tracking
@@ -51,7 +51,7 @@ detection, and casualty monitoring.
 - Processed video recording
 - Casualty monitoring dashboard
 
-## 🖥️ Monitoring Dashboard
+## Monitoring Dashboard
 
 The `NAJEED-Dashboard` directory contains the project's web-based monitoring interface.
 
@@ -63,7 +63,7 @@ Dashboard technologies include:
 - CSS
 - JavaScript
 
-## 👩‍💻 My Contribution
+## My Contribution
 
 As a member of the NAJEED development team, my primary responsibilities included:
 
@@ -73,7 +73,7 @@ As a member of the NAJEED development team, my primary responsibilities included
 - Contributing to project documentation and reporting.
 - Collaborating with team members responsible for AI models and drone integration.
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 NAJEED-Drone-AI/
@@ -97,7 +97,7 @@ NAJEED-Drone-AI/
 | `best.pt` | Fine-tuned wound segmentation model |
 | `NAJEED-Dashboard/` | Web-based monitoring dashboard |
 
-## 🧠 Artificial Intelligence Models
+## Artificial Intelligence Models
 
 | Model | Purpose |
 |---|---|
@@ -106,7 +106,7 @@ NAJEED-Drone-AI/
 
 The wound segmentation model is stored as `best.pt` and was fine-tuned from `yolo26n-seg.pt`.
 
-## 🔍 Movement and Responsiveness Analysis
+## Movement and Responsiveness Analysis
 
 The system monitors body movement using human pose keypoints over an approximately five-second observation period.
 
@@ -119,7 +119,7 @@ Movement smoothing and confirmation across multiple frames help reduce unstable 
 
 These classifications are experimental movement-based indicators. Absence of movement does not medically establish unconsciousness.
 
-## 🩹 Wound Detection
+## Wound Detection
 
 The wound segmentation pipeline performs the following operations:
 
@@ -139,7 +139,7 @@ Supported body areas:
 - Left leg
 - Right leg
 
-## ⚙️ System Architecture
+## System Architecture
 
 ```
               Drone Camera
@@ -171,7 +171,7 @@ Supported body areas:
              Video Recording
 ```
 
-## 🛠️ Technologies
+## Technologies
 
 | Category | Technologies |
 |---|---|
@@ -185,7 +185,7 @@ Supported body areas:
 | Hardware | RoboMaster TT / DJI Tello |
 | Dashboard | HTML, CSS, JavaScript |
 
-## 🚀 Installation and Setup
+## Installation and Setup
 
 Clone the repository:
 
@@ -202,7 +202,7 @@ pip install ultralytics djitellopy opencv-python numpy
 
 Ensure the Python scripts and model weights are located in the project directory.
 
-## ▶️ Running the Drone System
+## Running the Drone System
 
 1. Power on the RoboMaster TT / DJI Tello drone.
 2. Connect the computer to the drone's Wi-Fi network.
@@ -217,7 +217,7 @@ The main script loads the pose estimation model and integrates the wound detecti
 
 Operate the drone in a controlled environment with appropriate safety precautions.
 
-## 🎮 Drone Controls
+## Drone Controls
 
 | Key | Action |
 |---|---|
@@ -234,7 +234,7 @@ Operate the drone in a controlled environment with appropriate safety precaution
 | Q | Rotate left |
 | ESC | Exit and stop the system |
 
-## 🎥 Video Output
+## Video Output
 
 The processed drone stream is recorded as:
 
@@ -244,14 +244,14 @@ drone_medical_rescue.mp4
 
 The recorded output may include detected individuals, pose skeletons, tracking IDs, movement classifications, wound segmentation and affected body areas.
 
-## ⚠️ Project Limitations
+## Project Limitations
 
 - Movement-based classification cannot establish a person's actual medical consciousness status.
 - Wound detection performance may be affected by lighting, distance, camera resolution and occlusion.
 - The system requires a connected computer for AI inference.
 - The prototype has not been established as a clinically validated emergency assessment system.
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Improve wound segmentation accuracy.
 - Evaluate performance under different environmental conditions.
@@ -261,7 +261,7 @@ The recorded output may include detected individuals, pose skeletons, tracking I
 - Explore GPS-based emergency location reporting.
 - Conduct structured performance evaluation.
 
-## 🤝 Team and Attribution
+## Team and Attribution
 
 NAJEED is a collaborative team project developed during a drone technology bootcamp.
 
@@ -271,7 +271,7 @@ This repository is a fork of the original project:
 
 Credit belongs to all contributing team members.
 
-## 📄 Disclaimer
+## Disclaimer
 
 NAJEED is an educational and experimental prototype intended to explore AI-assisted search and rescue technologies. It is not a certified medical device and must not replace professional emergency assessment or medical decision-making.
 
