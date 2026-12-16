@@ -4,6 +4,10 @@ An AI-assisted search and rescue drone prototype combining computer vision, huma
 
 ---
 
+[Live dashboard](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/dashboard.html) · [Project source](#project-structure) · [My contribution](#my-contribution) · [Setup](#installation-and-setup)
+
+> Educational prototype. The browser dashboard uses prerecorded footage and simulated patient data, GPS coordinates, and mission controls; it does not connect to a physical drone or provide medical assessments.
+
 ## Project Overview
 
 NAJEED was developed to explore how artificial intelligence and unmanned aerial vehicles (UAVs) can support emergency response and search and rescue operations.
@@ -23,9 +27,10 @@ Explore the interactive emergency response dashboard featuring prerecorded AI de
 ---
 ## Project Demonstration
 
-Watch NAJEED in action, demonstrating real-time drone
-camera streaming, human pose estimation, wound
-detection, and casualty monitoring.
+Explore the recorded drone footage and interactive dashboard to see the prototype's pose estimation, wound detection, and casualty monitoring workflow.
+
+- [Open the interactive dashboard](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/dashboard.html) and select **Start Mission** to play the embedded demo footage.
+- [View the recorded drone demonstration (MP4)](NAJEED-Dashboard/static/drone_medical_rescue.mp4).
 
 
 ## Project Objectives
@@ -57,6 +62,8 @@ The `NAJEED-Dashboard` directory contains the project's web-based monitoring int
 
 The dashboard was designed to support the visualization of casualty assessment information and provide an accessible interface for emergency response scenarios.
 
+The published dashboard is a standalone HTML demo with embedded styling, scripts, and media. The separate static files are retained as project assets. The Python drone pipeline runs separately; the browser does not receive live telemetry or control the drone.
+
 Dashboard technologies include:
 
 - HTML
@@ -79,12 +86,20 @@ As a member of the NAJEED development team, my primary responsibilities included
 NAJEED-Drone-AI/
 │
 ├── NAJEED-Dashboard/
+│   ├── dashboard.html
+│   └── static/
+│       ├── dashboard.js
+│       ├── style.css
+│       ├── najeed_logo2.png
+│       └── drone_medical_rescue.mp4
 ├── pose_consciousness.py
 ├── wound_detection.py
 ├── drone_health.py
 ├── yolo11n-pose.pt
 ├── best.pt
 ├── style.css
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
@@ -92,10 +107,11 @@ NAJEED-Drone-AI/
 |---|---|
 | `pose_consciousness.py` | Main drone control, pose estimation, tracking and movement analysis |
 | `wound_detection.py` | Wound segmentation and body part localization |
-| `drone_health.py` | Drone battery, temperature and connection monitoring |
+| `drone_health.py` | Standalone battery and temperature check helper (not called by the main script) |
 | `yolo11n-pose.pt` | Pretrained human pose estimation model |
 | `best.pt` | Fine-tuned wound segmentation model |
-| `NAJEED-Dashboard/` | Web-based monitoring dashboard |
+| `NAJEED-Dashboard/dashboard.html` | Published, self-contained interactive simulation |
+| `requirements.txt` | Python dependencies |
 
 ## Artificial Intelligence Models
 
@@ -194,11 +210,17 @@ git clone https://github.com/NuhaAedh15/NAJEED-Drone-AI.git
 cd NAJEED-Drone-AI
 ```
 
-Install the required libraries:
+Use Python 3 and create a virtual environment (recommended):
 
 ```bash
-pip install ultralytics djitellopy opencv-python numpy
+python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
 ```
+
+The browser dashboard can also be opened directly from `NAJEED-Dashboard/dashboard.html`, without installing Python dependencies.
 
 Ensure the Python scripts and model weights are located in the project directory.
 
@@ -215,7 +237,7 @@ python pose_consciousness.py
 
 The main script loads the pose estimation model and integrates the wound detection functions.
 
-Operate the drone in a controlled environment with appropriate safety precautions.
+Operate the drone only in a controlled environment with appropriate safety precautions, adequate battery charge, and a clear landing area. The separate health-check helper is not automatically enforced by the main script.
 
 ## Drone Controls
 
@@ -249,6 +271,8 @@ The recorded output may include detected individuals, pose skeletons, tracking I
 - Movement-based classification cannot establish a person's actual medical consciousness status.
 - Wound detection performance may be affected by lighting, distance, camera resolution and occlusion.
 - The system requires a connected computer for AI inference.
+- The dashboard is a simulated interface; it is not a live integration with the Python inference pipeline.
+- Model accuracy, training dataset provenance, and clinical performance are not independently established in this repository.
 - The prototype has not been established as a clinically validated emergency assessment system.
 
 ## Future Improvements
@@ -269,7 +293,7 @@ This repository is a fork of the original project:
 
 [Original NAJEED Repository](https://github.com/Maryam-alessi/NAJEED-Drone-AI)
 
-Credit belongs to all contributing team members.
+Credit belongs to all contributing team members. The repository does not currently declare a software or model-weight license; consult the original contributors and applicable upstream terms before redistributing or reusing the code, weights, or media.
 
 ## Disclaimer
 
