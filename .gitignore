@@ -1,0 +1,20 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Local IDE and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Generated drone recording and training outputs
+/drone_medical_rescue.mp4
+/runs/
