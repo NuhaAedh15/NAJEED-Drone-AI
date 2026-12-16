@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAJEED | Drone Demonstration</title>
+<style>
+body{margin:0;background:#101923;color:#eaf0f4;font:16px/1.6 system-ui,sans-serif}main{max-width:960px;margin:0 auto;padding:32px 20px}h1{font-size:clamp(24px,4vw,36px);line-height:1.2}p{color:#b9c9d6}video{width:100%;background:#000;border-radius:10px;display:block}a{color:#9fdbef}nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}small{color:#b9c9d6}
+</style>
+</head>
+<body>
+<main>
+<h1>NAJEED | Recorded Drone Demonstration</h1>
+<p>Prerecorded computer vision footage from the educational search-and-rescue prototype.</p>
+<video controls playsinline preload="metadata" src="static/drone_medical_rescue_web.mp4">Your browser does not support video playback. Use the download link below.</video>
+<nav><a href="static/drone_medical_rescue_web.mp4" download>Download MP4</a><a href="dashboard.html">Open interactive dashboard</a><a href="https://github.com/NuhaAedh15/NAJEED-Drone-AI">Back to repository</a></nav>
+<small>Educational prototype; not a live drone feed or a medical assessment tool.</small>
+<p id="error" role="status"></p>
+</main>
+<script>
+document.querySelector("video").addEventListener("error",function(){document.getElementById("error").textContent="Playback unavailable in this browser. Try downloading the MP4 or opening the interactive dashboard.";});
+</script>
+</body>
+</html>

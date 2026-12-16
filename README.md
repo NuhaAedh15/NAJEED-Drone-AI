@@ -30,7 +30,8 @@ Explore the interactive emergency response dashboard featuring prerecorded AI de
 Explore the recorded drone footage and interactive dashboard to see the prototype's pose estimation, wound detection, and casualty monitoring workflow.
 
 - [Open the interactive dashboard](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/dashboard.html) and select **Start Mission** to play the embedded demo footage.
-- [View the recorded drone demonstration (MP4)](NAJEED-Dashboard/static/drone_medical_rescue.mp4).
+- [Watch the recorded drone demonstration (browser-compatible MP4)](https://nuhaaedh15.github.io/NAJEED-Drone-AI/NAJEED-Dashboard/demo-video.html).
+- [Download the browser-compatible MP4](https://raw.githubusercontent.com/NuhaAedh15/NAJEED-Drone-AI/main/NAJEED-Dashboard/static/drone_medical_rescue_web.mp4).
 
 
 ## Project Objectives
